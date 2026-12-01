@@ -172,7 +172,7 @@ const Projects = () => {
 
         <SectionHeader
           label="Professional"
-          sub="Production systems at Xecutive Development LLC — team projects list what I built"
+          sub="Production systems at Andrew's Lawn & Snow — team projects list what I built"
         />
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-7xl mx-auto mb-16">
           {professional.map((p, i) => (

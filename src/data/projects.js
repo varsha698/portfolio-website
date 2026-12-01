@@ -18,12 +18,12 @@
 //   featured              also shown in "Featured" on Home and Projects
 //   result                animated before/after figure (src/components/ResultViz.jsx)
 
-const XD = "Xecutive Development LLC";
+const ALS = "Andrew's Lawn & Snow";
 
 export const professional = [
   {
     name: "Multi-State Sales Tax Filing System",
-    org: XD,
+    org: ALS,
     role: "Primary author",
     desc: "Django app that calculates, reconciles and exports sales-tax filings for Minnesota, Colorado and New York.",
     features: [
@@ -48,7 +48,7 @@ export const professional = [
   },
   {
     name: "On-Prem Server & VM Infrastructure",
-    org: XD,
+    org: ALS,
     role: "Built and run day to day",
     desc: "Installed Proxmox VE on the company's servers and built the virtual machines that host its internal apps.",
     features: [
@@ -65,7 +65,7 @@ export const professional = [
   },
   {
     name: "Operator Portal",
-    org: XD,
+    org: ALS,
     role: "Contributor (team project)",
     desc: "Production payroll and operations portal for field operators across a 7-state lawn and snow business.",
     features: [
@@ -81,7 +81,7 @@ export const professional = [
   },
   {
     name: "Andrew's Lawn & Snow — Marketing Website",
-    org: XD,
+    org: ALS,
     role: "Contributor (team project)",
     desc: "Live Next.js marketing and lead-capture site on Cloudflare.",
     features: [
@@ -104,7 +104,7 @@ export const professional = [
   },
   {
     name: "Automated Renewal Payments",
-    org: XD,
+    org: ALS,
     role: "Contributor (team project)",
     desc: "Rails engine that charges annual service renewals through Stripe and emails customers through Microsoft Graph.",
     features: [
@@ -119,7 +119,7 @@ export const professional = [
   },
   {
     name: "Equipment Inventory Tracker",
-    org: XD,
+    org: ALS,
     role: "Contributor (team project)",
     desc: "Real-time equipment inventory, rental and maintenance tracker with QR codes and an Android app.",
     features: [
@@ -133,7 +133,7 @@ export const professional = [
   },
   {
     name: "Xecutive Development Website",
-    org: XD,
+    org: ALS,
     role: "Contributor (team project)",
     desc: "The company's corporate site and job-listings app.",
     features: [
@@ -154,7 +154,7 @@ export const professional = [
   },
   {
     name: "Lawn Care & Snow Service Website",
-    org: XD,
+    org: ALS,
     role: "Sole author",
     desc: "Static Astro brochure site for a separately branded sister business.",
     features: [
@@ -168,7 +168,7 @@ export const professional = [
   },
   {
     name: "Security & Maintenance Across the Suite",
-    org: XD,
+    org: ALS,
     role: "Contributor",
     desc: "Hardening and fixes across the company's internal Rails and Next.js apps.",
     features: [

@@ -240,7 +240,7 @@ const Home = () => {
               <ul className="text-sm text-gray-300 space-y-1.5">
                 <li className="flex gap-2">
                   <span className="text-amber-400">›</span>
-                  Software developer at Xecutive Development
+                  Software developer at Andrew&apos;s Lawn &amp; Snow
                 </li>
                 <li className="flex gap-2">
                   <span className="text-amber-400">›</span>

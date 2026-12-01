@@ -135,7 +135,7 @@ const ProxmoxCaseStudy = () => (
       </Link>
 
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-500/70 mb-2">
-        sheet 03b · case study · Xecutive Development LLC · built and run day to day
+        sheet 03b · case study · Andrew&apos;s Lawn &amp; Snow · built and run day to day
       </p>
       <h1 className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-4">
         On-Prem Servers &amp; VMs

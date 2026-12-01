@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 
-// Blueprint-style map of the on-prem stack I run at Xecutive Development.
+// Blueprint-style map of the on-prem stack I run at Andrew's Lawn & Snow.
 // Every box is something documented in src/data/projects.js; keep the two in
 // sync if either changes.
 

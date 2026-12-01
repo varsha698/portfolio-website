@@ -177,7 +177,7 @@ const SalesTaxCaseStudy = () => {
       </Link>
 
       <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-amber-500/70 mb-2">
-        sheet 03a · case study · Xecutive Development LLC · primary author
+        sheet 03a · case study · Andrew&apos;s Lawn &amp; Snow · primary author
       </p>
       <h1
         className="text-3xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-400 to-orange-500 mb-4"
