@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import Home from "./pages/Home";
 import { BlueprintBackdrop } from "./components/Blueprint";
 import CommandPalette from "./components/CommandPalette";
+import SayHi from "./components/SayHi";
 
 const About = lazy(() => import("./pages/About"));
 const Projects = lazy(() => import("./pages/Projects"));
@@ -59,6 +60,7 @@ const App = () => {
         </Suspense>
       </main>
       {!isContactPage && <Footer />}
+      {!isContactPage && <SayHi />}
     </>
   );
 };

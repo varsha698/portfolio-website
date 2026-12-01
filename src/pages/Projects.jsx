@@ -206,7 +206,7 @@ const Projects = () => {
       {highlight && (
         <div
           role="status"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-md border border-amber-500/60 bg-black/90 px-4 py-2 font-mono text-xs text-amber-200 shadow-lg backdrop-blur-md"
+          className="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-40 flex items-center gap-3 rounded-md border border-amber-500/60 bg-black/90 px-4 py-2 font-mono text-xs text-amber-200 shadow-lg backdrop-blur-md"
         >
           <TechIcon name={highlight} className="w-4 h-4" />
           <span>

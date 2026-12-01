@@ -1,33 +1,27 @@
 // Cloudflare Pages Function: POST /api/visit
 //
-// Sends a phone push (via ntfy.sh) when someone opens a tracked link such as
-// https://varshinibhavanam.com/?ref=acme-swe. Only visits that carry a `ref`
-// are reported; ordinary visitors are never sent here.
+// Sends a phone push (via ntfy.sh) when:
+//   - someone opens a tracked link such as https://varshinibhavanam.com/?ref=acme-swe
+//     (events "arrive" and "resume"), or
+//   - a real person (not a bot) spends time on the site (event "human"). The
+//     browser only sends this after the visitor scrolls, moves, taps or types;
+//     see src/utils/humanVisit.js.
 //
 // Configure in Cloudflare Pages → Settings → Variables and Secrets:
 //   NTFY_TOPIC   (secret) the private ntfy topic to publish to
 // Without it the endpoint does nothing.
 
+import { BOT_UA, clean, describeVisitor, notify } from "../../server/notify.js";
+
 const REF_PATTERN = /^[a-z0-9][a-z0-9_-]{0,47}$/;
 const EVENTS = {
-  arrive: { title: "opened your portfolio", tags: "eyes", priority: "high" },
-  resume: { title: "downloaded your resume", tags: "page_facing_up", priority: "high" },
-};
-
-const clean = (value, max) =>
-  typeof value === "string" ? value.replace(/[\r\n]+/g, " ").slice(0, max) : "";
-
-const referrerHost = (referrer) => {
-  try {
-    return referrer ? new URL(referrer).hostname.replace(/^www\./, "") : "";
-  } catch {
-    return "";
-  }
+  arrive: { title: (ref) => `${ref} opened your portfolio`, tags: "eyes", priority: "high", needsRef: true },
+  resume: { title: (ref) => `${ref} downloaded your resume`, tags: "page_facing_up", priority: "high", needsRef: true },
+  human: { title: () => "Someone is looking at your portfolio", tags: "wave", priority: "default", needsRef: false },
 };
 
 export async function onRequestPost({ request, env }) {
-  const topic = env.NTFY_TOPIC;
-  if (!topic) return new Response(null, { status: 204 });
+  if (!env.NTFY_TOPIC) return new Response(null, { status: 204 });
 
   let body;
   try {
@@ -36,41 +30,29 @@ export async function onRequestPost({ request, env }) {
     return new Response(null, { status: 400 });
   }
 
-  const ref = clean(body.ref, 48).toLowerCase();
   const event = EVENTS[body.event];
-  if (!REF_PATTERN.test(ref) || !event) {
+  const ref = clean(body.ref, 48).toLowerCase();
+  if (!event || (event.needsRef && !REF_PATTERN.test(ref))) {
     return new Response(null, { status: 400 });
   }
-
-  const cf = request.cf || {};
-  const place = [cf.city, cf.regionCode || cf.region, cf.country].filter(Boolean).join(", ");
-  const from = referrerHost(clean(body.referrer, 300));
-  const rawPath = clean(body.path, 120);
-  // Used in a header, so keep it to a plain ASCII path.
-  const path = /^\/[\x21-\x7e]*$/.test(rawPath) ? rawPath : "/";
-  const ua = request.headers.get("user-agent") || "";
-  const device = /Mobi|Android|iPhone/i.test(ua) ? "phone" : "desktop";
-
-  const lines = [
-    place && `📍 ${place}`,
-    `🔗 ${from ? `via ${from}` : "direct / email / PDF"}`,
-    `📄 ${path} · ${device}`,
-  ].filter(Boolean);
-
-  try {
-    await fetch(`https://ntfy.sh/${encodeURIComponent(topic)}`, {
-      method: "POST",
-      headers: {
-        Title: `${ref} ${event.title}`,
-        Tags: event.tags,
-        Priority: event.priority,
-        Click: `https://varshinibhavanam.com${path}`,
-      },
-      body: lines.join("\n"),
-    });
-  } catch {
-    // A failed alert should never surface to the visitor.
+  // Crawlers and headless browsers that run JavaScript still announce
+  // themselves in the user agent; drop them silently.
+  if (BOT_UA.test(request.headers.get("user-agent") || "")) {
+    return new Response(null, { status: 204 });
   }
+
+  const { lines, path } = describeVisitor(request, body);
+  if (body.event === "human") {
+    if (Number.isInteger(body.seconds)) lines.push(`⏱️ active after ${body.seconds}s`);
+  }
+
+  await notify(env, {
+    title: event.title(ref),
+    tags: event.tags,
+    priority: event.priority,
+    click: `https://varshinibhavanam.com${path}`,
+    body: lines.join("\n"),
+  });
 
   return new Response(null, { status: 204 });
 }

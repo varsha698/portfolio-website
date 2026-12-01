@@ -4,6 +4,7 @@ import ReactDOM from "react-dom/client";
 import App from "./App";
 import "./index.css";
 import { captureVisitRef, onDocumentClick } from "./utils/visitTracking";
+import { watchForHumanVisit } from "./utils/humanVisit";
 
 const rootElement = document.getElementById("root");
 
@@ -12,6 +13,7 @@ if (!rootElement) {
 }
 
 captureVisitRef();
+watchForHumanVisit();
 document.addEventListener("click", onDocumentClick);
 
 const root = ReactDOM.createRoot(rootElement);
