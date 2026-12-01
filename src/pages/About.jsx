@@ -7,7 +7,7 @@ const timeline = [
     year: "Feb 2026 – Present",
     title: "Software Developer – Andrew's Lawn & Snow",
     desc: "Minneapolis, MN. Building and maintaining the operations software for a 7-state lawn-care and snow-removal business. Primary author of a Django sales-tax filing system for MN, CO and NY (parallel batch engine: 1,021 rows in 12 s instead of ~6 min). Contributions across the team's Rails and React apps: the operator portal's redesign and English/Spanish i18n, a dry-run mode and email template editor for Stripe renewal billing, analytics and Meta Conversions API on the marketing site, and security hardening across internal tools. I also run the company's on-prem servers: I installed Proxmox VE, built and maintain the virtual machines, and set up how each app is hosted on them.",
-    iconPath: asset("/icons/andrews_logo.svg"),
+    iconPath: asset("/icons/andrews_icon.svg"),
     path: "https://www.andrewslawnandsnow.com",
   },
   {
