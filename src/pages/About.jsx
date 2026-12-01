@@ -18,13 +18,6 @@ const timeline = [
     path: "https://www.d.umn.edu/",
   },
   {
-    year: "Jul 2025 – Sep 2025",
-    title: "Software Development Intern – Code Ninjas",
-    desc: "Atlanta, GA. Built a full-stack AI quiz-generation platform (Angular + ASP.NET Core) that cut manual content-creation time by ~80%, plus a rule-based Python chatbot that walks students through curriculum problems — containerized with Docker and deployed via GitHub Actions.",
-    iconPath: asset("/icons/default.svg"),
-    path: "https://www.codeninjas.com/",
-  },
-  {
     year: "Feb 2025 – Apr 2025",
     title: "EHR Data Migration Intern – St. Luke's Aspirus",
     desc: "Duluth, MN. Transferred and validated 10,000+ patient records from Meditech to Epic during an enterprise EHR cutover, documenting data discrepancies under HIPAA-compliant workflows.",
